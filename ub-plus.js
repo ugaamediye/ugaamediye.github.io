@@ -12,11 +12,19 @@ Object.assign(T.mn,{
   emptyTree:"Ургийн бичиг хоосон байна. Эхлээд өөрийгөө нэмээд, дараа нь аав ээж, өвөө эмээ рүүгээ дээшлээрэй.",
   treeLead:"Өөрөөсөө эхлээд аав ээж, өвөө эмээ рүүгээ дээш нэмээрэй. Хүн дээр дарж эцэг/эх, хүүхэд, эхнэр/нөхөр, зураг, түүхийг нэмнэ.",
   sd1:"Өөрийгөө нэмнэ",sd2:"Өөр дээрээ дарж аав, ээжийгээ нэмнэ",sd3:"Тэднээс дээш өвөө эмээ рүүгээ үргэлжлүүлнэ",
+  bStory:"Story зураг",stH:"Instagram story зураг",stShare:"Хуваалцах",stSave:"Зураг татах",stName:"Нэрээ харуулах",stDark:"Бараан өнгө",
+  stHint:"Утсан дээр «Хуваалцах» дарж Instagram → Story-г сонгоно. @ugaa.mediye-г tag хийгээрэй ✦",stNeed:"Эхлээд «Би хэн бэ?» хэсгээс өөрийгөө сонгоно уу.",stSaved:"Зураг татагдлаа ✓",
+  xTab1:"Энэ модноос",xTab2:"Хамтрагчийн модтой",xIntro:"Хамтрагч тань ugaamediye дээр модоо хуваалцах холбоосоо (🔗 Хуваалцах) эсвэл GEDCOM/JSON файлаа өгнө. Хоёр модноос ижил хүмүүсийг олж, нийтлэг өвөг байгаа эсэхийг шалгана.",
+  xLink:"Хуваалцах холбоос",xLinkPh:"https://ugaamediye.github.io/?view=…",xLoad:"Ачаалах",xOr:"эсвэл",xFile:"Файл сонгох (.ged / .json)",
+  xLoaded:"хүнтэй мод ачааллаа",xPick:"Хамтрагч (түүний модноос)",xMe:"Та (энэ модноос)",xBad:"Мод ачаалж чадсангүй. Холбоос эсвэл файлаа шалгана уу.",
+  xMatch:"Хоёр модонд давхцсан хүмүүс",xNoMatch:"Хоёр модонд ижил хүн олдсонгүй (нэр, төрсөн он, овгоор харьцуулсан).",
+  xSameOvog:"Хоёулаа «{o}» овогтой. Овог ижил байх нь заавал хамаатан гэсэн үг биш (жишээ нь 600 мянга гаруй хүн Боржигон овогтой), гэхдээ ахмадуудаасаа лавлаарай.",
+  xPrivate:"Хамтрагчийн мод зөвхөн энэ шалгалтад ашиглагдана, хадгалагдахгүй.",
   bCons:"Цус ойртолт шалгах",cH:"Цус ойртолтын шалгалт",cIntro:"Хоёр хүнийг сонгоход тэд хэдэн үеийн төрөл болохыг ургийн бичгээс тань тооцоолно.",
   cA:"1-р хүн",cB:"2-р хүн",cGo:"Шалгах",cSame:"Өөр өөр хоёр хүн сонгоно уу.",
   cNone:"Модонд нийтлэг өвөг олдсонгүй",cNoneP:"Бүртгэгдсэн өвөг дээдсээс нь хамаатан болох нь харагдсангүй. Гэхдээ модонд ороогүй өвөг дээдсийг тооцох боломжгүй тул хоёр талынхаа ахмадуудаас лавлаарай.",
   cDirect:"Шууд удам",cDirectP:"Нэг нь нөгөөгийнхөө шууд өвөг (эцэг/эх, өвөө/эмээ…). Шууд удмын болон ах дүүсийн хоорондох гэрлэлтийг хуулиар хориглодог.",
-  cClose:"Ойрын төрөл — эрсдэл өндөр",cCloseP:"3 үеийн дотор нийтлэг өвөгтэй. Ийм ойрын төрлийн гэрлэлтээс төрөх хүүхдэд удамшлын өвчний эрсдэл мэдэгдэхүйц нэмэгддэг.",
+  cClose:"Ойрын төрөл — эрсдэл өндөр",cCloseP:"Өвөө эмээ нь нэг буюу түүнээс ойр (үеэл, ах дүү). Ийм ойрын төрлийн гэрлэлтээс төрөх хүүхдэд удамшлын өвчний эрсдэл мэдэгдэхүйц нэмэгддэг.",
   cNine:"Есөн үеийн дотор",cNineP:"Монголчууд уламжлалаар есөн үеийн дотор гэрлэхийг цээрлэдэг байжээ. Эрсдэл ойрын төрлөөс бага ч энэ уламжлалаар бол тохиромжгүй.",
   cFar:"Есөн үеэс цааш",cFarP:"Нийтлэг өвөг нь есөн үеэс цааш байна. Уламжлалт есөн үеийн хязгаараас гадуур.",
   cAnc:"Хамгийн ойрын нийтлэг өвөг",cUp:"үе дээш",cRel:"Хамаатан",cR:"Нийтлэг генийн хувь (r)",cF:"Хүүхдийн цус ойртолтын коэффициент (F)",
@@ -52,11 +60,19 @@ Object.assign(T.en,{
   emptyTree:"Your family tree is empty. Start by adding yourself, then work up to your parents and grandparents.",
   treeLead:"Start with yourself, then add your parents and grandparents. Click a person to add parents, children, a spouse, photos or stories.",
   sd1:"Add yourself",sd2:"Click yourself to add your father and mother",sd3:"Keep going up to your grandparents",
+  bStory:"Story image",stH:"Instagram story image",stShare:"Share",stSave:"Download image",stName:"Show my name",stDark:"Dark colours",
+  stHint:"On your phone tap Share and choose Instagram → Story. Tag @ugaa.mediye ✦",stNeed:"First choose yourself under “Who am I?”.",stSaved:"Image downloaded ✓",
+  xTab1:"Within this tree",xTab2:"With a partner's tree",xIntro:"Your partner shares their ugaamediye tree link (🔗 Share) or a GEDCOM/JSON file. We find people who appear in both trees and check for a common ancestor.",
+  xLink:"Share link",xLinkPh:"https://ugaamediye.github.io/?view=…",xLoad:"Load",xOr:"or",xFile:"Choose file (.ged / .json)",
+  xLoaded:"people loaded",xPick:"Partner (from their tree)",xMe:"You (from this tree)",xBad:"Could not load the tree. Check the link or file.",
+  xMatch:"People found in both trees",xNoMatch:"No person appears in both trees (compared by name, birth year and clan).",
+  xSameOvog:"You both have the clan name “{o}”. Sharing a clan name does not by itself mean you are related (over 600,000 people are Borjigon), but ask your elders.",
+  xPrivate:"Your partner's tree is only used for this check and is not saved.",
   bCons:"Consanguinity check",cH:"Consanguinity check",cIntro:"Pick two people and your family record will show how closely they are related.",
   cA:"Person 1",cB:"Person 2",cGo:"Check",cSame:"Please choose two different people.",
   cNone:"No common ancestor in this tree",cNoneP:"No shared ancestor appears among the people recorded. Ancestors missing from the tree can't be checked, so ask the elders on both sides.",
   cDirect:"Direct line",cDirectP:"One is the other's direct ancestor (parent, grandparent…). Marriage in the direct line and between siblings is prohibited by law.",
-  cClose:"Close relatives — high risk",cCloseP:"They share an ancestor within 3 generations. Children of such close-kin marriages have a noticeably higher risk of inherited disease.",
+  cClose:"Close relatives — high risk",cCloseP:"They share a grandparent or closer (first cousins, siblings). Children of such close-kin marriages have a noticeably higher risk of inherited disease.",
   cNine:"Within nine generations",cNineP:"Mongolians traditionally avoided marrying within nine generations. The risk is lower than for close kin, but by tradition this match is avoided.",
   cFar:"Beyond nine generations",cFarP:"Their common ancestor is more than nine generations back — outside the traditional limit.",
   cAnc:"Closest common ancestor",cUp:"generations up",cRel:"Relation",cR:"Shared genes (r)",cF:"Child's inbreeding coefficient (F)",
@@ -490,17 +506,23 @@ function ubOpenCons(aId,bId){
   aId=aId||ubMe||'';
   const opts=sel=>people.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}${p.born?' ('+esc(p.born)+')':''}</option>`).join('');
   mTitle.textContent=t('cH');
-  mBody.innerHTML=`<p class="pctl">${t('cIntro')}</p>
+  mBody.innerHTML=`<div class="ctabs"><button class="on">${t('xTab1')}</button><button class="ghost" onclick="ubOpenCompare()">${t('xTab2')}</button></div><p class="pctl">${t('cIntro')}</p>
     <div class="row"><div><label>${t('cA')}</label><select id="cSelA"><option value="">—</option>${opts(aId)}</select></div>
     <div><label>${t('cB')}</label><select id="cSelB"><option value="">—</option>${opts(bId||'')}</select></div></div>
     <div id="cOut"></div>`;
   const run=()=>{const A=cSelA.value,B=cSelB.value,o=document.getElementById('cOut');
     if(!A||!B){o.innerHTML='';return}
     if(A===B){o.innerHTML=`<p class="mut pctl">${t('cSame')}</p>`;return}
-    const c=ubCons(A,B),pa=byId(A),pb=byId(B);
+    o.innerHTML=ubConsHTML(A,B)};
+  cSelA.onchange=run;cSelB.onchange=run;run();
+  modal.classList.add('show');
+}
+function ubConsHTML(A,B){
+    const c=ubCons(A,B),pa=byId(A),pb=byId(B);let html='';const o={set innerHTML(v){html=v}};
+    (()=>{
     if(!c.list.length){o.innerHTML=`<div class="cres ok"><b>${t('cNone')}</b><p>${t('cNoneP')}</p></div><p class="cnote2">${t('cNote')}</p>`;return}
     const x=c.list[0],g=Math.max(x.up,x.dn);
-    const lv=x.up===0||x.dn===0?['bad','cDirect']:g<=3?['bad','cClose']:g<=9?['warn','cNine']:['ok','cFar'];
+    const lv=x.up===0||x.dn===0?['bad','cDirect']:g<=2?['bad','cClose']:g<=9?['warn','cNine']:['ok','cFar'];
     const rel=ubRel(A,B);
     const chain=path=>path.slice().reverse().map((p,i)=>`<span class="cch${i===0?' a':''}">${esc(p.name)}</span>`).join('<i>↓</i>');
     o.innerHTML=`<div class="cres ${lv[0]}"><b>${t(lv[1])}</b><p>${t(lv[1]+'P')}</p></div>
@@ -510,10 +532,156 @@ function ubOpenCons(aId,bId){
       <label>${t('cAnc')}: ${c.list.slice(0,2).map(y=>esc(y.p.name)).join(' & ')}</label>
       <div class="cpaths"><div><small>${esc(pa.name)} — ${x.up} ${t('cUp')}</small>${chain(x.pa)}</div><div><small>${esc(pb.name)} — ${x.dn} ${t('cUp')}</small>${chain(x.pb)}</div></div>
       <p class="cnote2">${t('cNote')} <a class="lnk" href="#post1" onclick="closeModal()">${t('cRead')}</a></p>`;
-  };
-  cSelA.onchange=run;cSelB.onchange=run;run();
-  modal.classList.add('show');
+    })();
+    return html;
 }
+
+/* ---------- compare with a partner's tree ---------- */
+let ubOther=null;
+function ubNorm(s){return String(s||'').toLowerCase().replace(/[\s\-.,'’]/g,'')}
+function ubMerged(other){
+  const mine=people.map(p=>({...p}));const byM=Object.fromEntries(mine.map(p=>[p.id,p]));
+  const map={},matches=[];
+  other.forEach(o=>{
+    const m=mine.find(p=>ubNorm(p.name)&&ubNorm(p.name)===ubNorm(o.name)&&(p.sex==='f')===(o.sex==='f')&&
+      ((p.born&&o.born)?String(p.born)===String(o.born):(ubNorm(p.ovog)&&ubNorm(p.ovog)===ubNorm(o.ovog))));
+    if(m&&!matches.some(x=>x[0]===m)){map[o.id]=m.id;matches.push([m,o])}else map[o.id]='x:'+o.id;
+  });
+  const add=other.filter(o=>map[o.id].startsWith('x:')).map(o=>({...o,id:map[o.id],parent:o.parent&&map[o.parent]||null,spouse:o.spouse&&map[o.spouse]||null}));
+  /* the partner may know more ancestors of a shared person */
+  matches.forEach(([m,o])=>{const mm=byM[m.id];if(!mm.parent&&o.parent&&map[o.parent])mm.parent=map[o.parent];if(!mm.spouse&&o.spouse&&map[o.spouse])mm.spouse=map[o.spouse]});
+  return {all:mine.concat(add),map,matches};
+}
+function ubOpenCompare(){
+  mTitle.textContent=t('cH');
+  mBody.innerHTML=`<div class="ctabs"><button class="ghost" onclick="ubOpenCons()">${t('xTab1')}</button><button class="on">${t('xTab2')}</button></div>
+    <p class="pctl">${t('xIntro')}</p>
+    <label>${t('xLink')}</label><div class="xrow"><input id="xLink" placeholder="${t('xLinkPh')}" inputmode="url"><button onclick="ubLoadOther()">${t('xLoad')}</button></div>
+    <p class="pctl" style="text-align:center">— ${t('xOr')} —</p>
+    <input type="file" id="xFile" accept=".ged,.gedcom,.json,text/plain,application/json" style="display:none"><button class="ghost" style="width:100%" onclick="xFile.click()">${t('xFile')}</button>
+    <div id="xOut"></div><p class="cnote2">${t('xPrivate')}</p>`;
+  xFile.onchange=()=>{const f=xFile.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const txt=String(r.result);let arr=null;
+    try{arr=/^\s*\[/.test(txt)?JSON.parse(txt):ubGedParse(txt)}catch(e){arr=null}ubSetOther(arr)};r.readAsText(f)};
+  modal.classList.add('show');
+  if(ubOther)ubSetOther(ubOther);
+}
+async function ubLoadOther(){
+  const v=(document.getElementById('xLink').value||'').trim();let uid=null;
+  try{uid=new URL(v).searchParams.get('view')}catch(e){uid=/^[A-Za-z0-9]{20,}$/.test(v)?v:null}
+  if(!uid||!window.ubGetShared){toast(t('xBad'));return}
+  try{ubSetOther(await window.ubGetShared(uid))}catch(e){console.warn(e);ubSetOther(null)}
+}
+function ubSetOther(arr){
+  const out=document.getElementById('xOut');
+  if(!Array.isArray(arr)||!arr.length){ubOther=null;if(out)out.innerHTML=`<p class="mut pctl">${t('xBad')}</p>`;return}
+  ubOther=arr.filter(p=>p&&p.id&&p.name);
+  const opt=(list,sel)=>list.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}${p.born?' ('+esc(p.born)+')':''}</option>`).join('');
+  out.innerHTML=`<p class="xok">✓ ${ubOther.length} ${t('xLoaded')}</p>
+    <div class="row"><div><label>${t('xMe')}</label><select id="xA"><option value="">—</option>${opt(people,ubMe)}</select></div>
+    <div><label>${t('xPick')}</label><select id="xB"><option value="">—</option>${opt(ubOther,'')}</select></div></div><div id="xRes"></div>`;
+  const run=()=>{const A=xA.value,B=xB.value,r=document.getElementById('xRes');if(!A||!B){r.innerHTML='';return}
+    const M=ubMerged(ubOther),Bid=M.map[B];const keep=people;let html='';
+    try{people=M.all;
+      html=A===Bid?`<p class="mut pctl">${t('cSame')}</p>`:ubConsHTML(A,Bid);
+      const pa=byId(A),pb=byId(Bid);
+      if(pa&&pb&&pa.ovog&&ubNorm(pa.ovog)===ubNorm(pb.ovog))html+=`<p class="xnote">${esc(t('xSameOvog')).replace('{o}',esc(pa.ovog))}</p>`;
+    }finally{people=keep}
+    html+=`<label>${t('xMatch')}</label>`+(M.matches.length?`<ul class="xm">${M.matches.map(([m])=>`<li>${esc(m.name)}${m.born?' · '+esc(m.born):''}${m.ovog?' · '+esc(m.ovog):''}</li>`).join('')}</ul>`:`<p class="mut pctl">${t('xNoMatch')}</p>`);
+    r.innerHTML=html};
+  xA.onchange=run;xB.onchange=run;run();
+}
+
+/* ---------- Instagram story card ---------- */
+const UB_GEN_MN=['би','аав ээж','өвөө эмээ','элэнц','хуланц','улуунц','өлөнц'];
+const UB_GEN_EN=['me','parents','grandparents','great','2× great','3× great','4× great'];
+let ubStoryBlob=null,ubStoryOpt={name:false,dark:false};
+function ubStoryData(){
+  const me=byId(ubMe);
+  let gens=0;const M=ubAncMap(me);M.forEach(pa=>{gens=Math.max(gens,pa.length)});
+  const anc=[...M.values()].map(pa=>pa[pa.length-1]);
+  const oc={};anc.forEach(p=>{if(p.ovog)oc[p.ovog]=(oc[p.ovog]||0)+1});
+  const ovog=me.isSpouse?(me.ovog||''):(me.ovog||Object.keys(oc).sort((a,b)=>oc[b]-oc[a])[0]||'');
+  const yrs=anc.map(p=>+p.born).filter(Boolean);
+  return {me,gens,ovog,count:people.length,y0:yrs.length?Math.min(...yrs):null,clans:new Set(people.map(p=>p.ovog).filter(Boolean)).size};
+}
+async function ubStoryDraw(){
+  const d=ubStoryData(),en=lang==='en',dk=ubStoryOpt.dark;
+  const C={bg:dk?'#2f241d':'#ece6db',bg2:dk?'#3a2a20':'#f6eedf',ink:dk?'#f3ece0':'#2f241d',soft:dk?'#c9b79c':'#6b5747',gold:'#b8862b',gold2:dk?'#f1c56a':'#b8862b',acc:dk?'#f1c56a':'#8b3a2b',dot:dk?'#5a4536':'#d8c9ae'};
+  try{await Promise.all(['600 120px "Playfair Display"','italic 500 60px "Cormorant Garamond"','500 30px "Oswald"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  /* paper */
+  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<5000;i++){x.fillStyle=dk?`rgba(255,240,220,${rnd()*.035})`:`rgba(90,60,30,${rnd()*.05})`;x.fillRect(rnd()*W,rnd()*H,1+rnd()*2,1+rnd()*2)}
+  /* frame */
+  x.strokeStyle=C.gold;x.globalAlpha=.6;x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);
+  x.setLineDash([8,8]);x.globalAlpha=.45;x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);x.globalAlpha=1;
+  const T=(txt,y,font,col,al='center',ls=0)=>{x.font=font;x.fillStyle=col;x.textAlign=al;if('letterSpacing' in x)x.letterSpacing=ls+'px';x.fillText(txt,al==='center'?W/2:al==='left'?110:W-110,y);if('letterSpacing' in x)x.letterSpacing='0px'};
+  const star=(cx,cy,r,col)=>{x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=Math.PI/4*i-Math.PI/2,rr=i%2?r*.28:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fill()};
+  /* header */
+  T('UGAA MEDIYE  ·  UGIIN BICHIG',150,'500 28px "Oswald", sans-serif',C.acc,'center',8);
+  x.fillStyle=C.gold;for(let i=0;i<9;i++){x.beginPath();x.arc(W/2-120+i*30,190,4,0,7);x.fill()}
+  /* headline */
+  const nm=ubStoryOpt.name&&d.me.name?d.me.name:'';
+  let y=330;
+  if(nm){T(nm,y,'italic 500 64px "Cormorant Garamond", serif',C.soft);y+=90}
+  T(en?'I know':'Би',y,'italic 500 78px "Cormorant Garamond", serif',C.ink);y+=150;
+  if(d.ovog){
+    let fs=130;x.font=`600 ${fs}px "Playfair Display", serif`;while(x.measureText(d.ovog).width>W-200&&fs>60){fs-=6;x.font=`600 ${fs}px "Playfair Display", serif`}
+    if(en){T('my',y-30,'italic 500 64px "Cormorant Garamond", serif',C.soft);y+=40}
+    T(d.ovog,y+20,`600 ${fs}px "Playfair Display", serif`,C.ink);y+=110;
+    T(en?'clan’s':'овгийн',y,'italic 500 70px "Cormorant Garamond", serif',C.soft);y+=40;
+  }
+  /* big number */
+  y+=250;T(String(d.gens),y,'600 330px "Playfair Display", serif',C.acc);
+  y+=110;T(en?'generations':'үеэ мэднэ',y,'italic 500 92px "Cormorant Garamond", serif',C.ink);
+  /* seven-generation ladder */
+  y+=110;const n=7,gap=118,x0=W/2-gap*3;
+  x.strokeStyle=C.gold;x.lineWidth=3;x.globalAlpha=.6;x.beginPath();x.moveTo(x0,y);x.lineTo(x0+gap*6,y);x.stroke();x.globalAlpha=1;
+  for(let i=0;i<n;i++){const cx=x0+gap*i,on=i<d.gens;
+    x.beginPath();x.arc(cx,y,on?34:28,0,7);x.fillStyle=on?(dk?'#f1c56a':'#3a2a20'):C.bg;x.fill();x.lineWidth=3;x.strokeStyle=on?C.gold:C.dot;x.stroke();
+    if(on)star(cx,y,20,dk?'#3a2a20':'#f1c56a');
+    x.textAlign='center';x.font='500 21px "Oswald", sans-serif';x.fillStyle=on?C.ink:C.soft;x.fillText((en?UB_GEN_EN:UB_GEN_MN)[i],cx,y+78);
+  }
+  y+=150;T(en?'of seven generations':'долоон үеэс',y,'500 26px "Oswald", sans-serif',C.soft,'center',6);
+  /* stats */
+  y+=90;const st=[[d.count,en?'people':'хүн'],[d.y0||'—',en?'earliest year':'хамгийн эрт он'],[d.clans,en?'clans':'овог']];
+  const bw=270,bx=W/2-bw*1.5;
+  st.forEach(([v,l],i)=>{const cx=bx+bw*i+bw/2;
+    if(i){x.strokeStyle=C.dot;x.lineWidth=2;x.beginPath();x.moveTo(bx+bw*i,y-10);x.lineTo(bx+bw*i,y+110);x.stroke()}
+    x.textAlign='center';x.font='600 72px "Playfair Display", serif';x.fillStyle=C.acc;x.fillText(String(v),cx,y+65);
+    x.font='500 22px "Oswald", sans-serif';x.fillStyle=C.soft;if('letterSpacing' in x)x.letterSpacing='3px';x.fillText(l.toUpperCase(),cx,y+108);if('letterSpacing' in x)x.letterSpacing='0px'});
+  /* CTA card */
+  const cy=H-330;x.fillStyle=dk?'#f1c56a':'#3a2a20';
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  rr(130,cy,W-260,190,26);x.fill();
+  const ci=dk?'#2f241d':'#f3ece0';
+  x.textAlign='center';x.fillStyle=ci;x.font='italic 500 58px "Cormorant Garamond", serif';x.fillText(en?'How many do you know?':'Чи хэдэн үеэ мэдэх вэ?',W/2,cy+82);
+  x.font='500 30px "Oswald", sans-serif';x.fillStyle=dk?'#8b3a2b':'#f1c56a';if('letterSpacing' in x)x.letterSpacing='4px';x.fillText('UGAAMEDIYE.GITHUB.IO',W/2,cy+145);if('letterSpacing' in x)x.letterSpacing='0px';
+  T('@ugaa.mediye',H-90,'500 32px "Oswald", sans-serif',C.acc,'center',4);
+  star(170,260,26,C.gold2);star(W-170,700,20,C.gold2);star(140,1530,16,C.gold2);star(W-150,1420,22,C.gold2);
+  return new Promise(r=>cv.toBlob(b=>r(b),'image/png'));
+}
+async function ubOpenStory(){
+  if(!ubMe||!byId(ubMe)){toast(t('stNeed'));return}
+  mTitle.textContent=t('stH');
+  mBody.innerHTML=`<div class="stbox"><div class="stprev" id="stPrev"><span>…</span></div><div class="stside">
+    <label class="chk2"><input type="checkbox" id="stName" ${ubStoryOpt.name?'checked':''}> ${t('stName')}</label>
+    <label class="chk2"><input type="checkbox" id="stDark" ${ubStoryOpt.dark?'checked':''}> ${t('stDark')}</label>
+    <div class="actions" style="flex-direction:column"><button id="stShareB" onclick="ubStoryShare()">${t('stShare')}</button><button class="ghost" onclick="ubStorySave()">${t('stSave')}</button></div>
+    <p class="pctl">${t('stHint')}</p></div></div>`;
+  modal.classList.add('show');
+  const redraw=async()=>{ubStoryOpt={name:stName.checked,dark:stDark.checked};ubStoryBlob=await ubStoryDraw();
+    const u=URL.createObjectURL(ubStoryBlob);const el=document.getElementById('stPrev');if(el)el.innerHTML=`<img src="${u}" alt="">`};
+  stName.onchange=redraw;stDark.onchange=redraw;redraw();
+}
+function ubStoryFile(){return new File([ubStoryBlob],'ugaa-mediye-story.png',{type:'image/png'})}
+async function ubStoryShare(){
+  if(!ubStoryBlob)return;const f=ubStoryFile();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'@ugaa.mediye ✦ ugaamediye.github.io'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  ubStorySave();
+}
+function ubStorySave(){if(!ubStoryBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(ubStoryBlob);a.download='ugaa-mediye-story.png';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);toast(t('stSaved'))}
 
 /* ---------- GEDCOM ---------- */
 const UB_MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -690,6 +858,7 @@ function ubTools(){
   const tt=document.querySelector('#p-tree .tree-tools');if(!tt||document.getElementById('ubTools'))return;
   const d=document.createElement('div');d.className='tt-sub';d.id='ubTools';
   d.innerHTML=`<button class="mini cbtn" onclick="ubOpenCons()" data-i="bCons">${t('bCons')}</button><span class="sep"></span>
+    <button class="mini cbtn" onclick="ubOpenStory()" data-i="bStory">${t('bStory')}</button><span class="sep"></span>
     <button class="mini" onclick="ubBook()" data-i="bBook">${t('bBook')}</button><span class="sep"></span>
     <button class="mini" onclick="ubGedOut()" data-i="bGedOut">${t('bGedOut')}</button><span class="sep"></span>
     <button class="mini" onclick="ubGedIn()" data-i="bGedIn">${t('bGedIn')}</button><span class="sep"></span>

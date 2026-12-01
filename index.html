@@ -1203,6 +1203,7 @@ window.ubCloud={push(arr){clearTimeout(timer);syncLine('syncing');timer=setTimeo
     await F.setDoc(F.doc(db,'trees',u.uid),{people:JSON.stringify(people),collab:null,updatedAt:F.serverTimestamp()},{merge:true});
     await F.deleteDoc(F.doc(db,'collab',key));window.ubCollab=null}
 };
+window.ubGetShared=async uid=>{const sn=await F.getDoc(F.doc(db,'shared',uid));return sn.exists()?JSON.parse(sn.data().people||'[]'):null};
 if(VIEW){try{const sn=await F.getDoc(F.doc(db,'shared',VIEW));if(sn.exists())enterView(JSON.parse(sn.data().people||'[]'));else{enterView([]);document.getElementById('tree').innerHTML='<p class="empty empty-tree">'+t('viewMissing')+'</p>'}}catch(e){console.warn(e);enterView([]);document.getElementById('tree').innerHTML='<p class="empty empty-tree">'+t('viewMissing')+'</p>'}}
 if(EDIT){setPeople([]);document.getElementById('tree').innerHTML='<p class="empty empty-tree">'+t('editLogin')+'</p>';enterEdit('')}
 A.onAuthStateChanged(auth,async user=>{
