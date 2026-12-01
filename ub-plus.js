@@ -20,6 +20,7 @@ Object.assign(T.mn,{
   xMatch:"Хоёр модонд давхцсан хүмүүс",xNoMatch:"Хоёр модонд ижил хүн олдсонгүй (нэр, төрсөн он, овгоор харьцуулсан).",
   xSameOvog:"Хоёулаа «{o}» овогтой. Овог ижил байх нь заавал хамаатан гэсэн үг биш (жишээ нь 600 мянга гаруй хүн Боржигон овогтой), гэхдээ ахмадуудаасаа лавлаарай.",
   xPrivate:"Хамтрагчийн мод зөвхөн энэ шалгалтад ашиглагдана, хадгалагдахгүй.",
+  mapH:"Удмын нутаг",mapNone:"Хүмүүсийн төрсөн газарт аймгийн нэр бичвэл энд газрын зураг дээр гарна (ж: Хэнтий, Батширээт).",mapBig:"Томоор харах →",mapAll:"Аймгаар",
   bCons:"Цус ойртолт шалгах",cH:"Цус ойртолтын шалгалт",cIntro:"Хоёр хүнийг сонгоход тэд хэдэн үеийн төрөл болохыг ургийн бичгээс тань тооцоолно.",
   cA:"1-р хүн",cB:"2-р хүн",cGo:"Шалгах",cSame:"Өөр өөр хоёр хүн сонгоно уу.",
   cNone:"Модонд нийтлэг өвөг олдсонгүй",cNoneP:"Бүртгэгдсэн өвөг дээдсээс нь хамаатан болох нь харагдсангүй. Гэхдээ модонд ороогүй өвөг дээдсийг тооцох боломжгүй тул хоёр талынхаа ахмадуудаас лавлаарай.",
@@ -68,6 +69,7 @@ Object.assign(T.en,{
   xMatch:"People found in both trees",xNoMatch:"No person appears in both trees (compared by name, birth year and clan).",
   xSameOvog:"You both have the clan name “{o}”. Sharing a clan name does not by itself mean you are related (over 600,000 people are Borjigon), but ask your elders.",
   xPrivate:"Your partner's tree is only used for this check and is not saved.",
+  mapH:"Family homelands",mapNone:"Write the province in each person's birthplace (e.g. Khentii, Batshireet) to see it on the map.",mapBig:"Open map →",mapAll:"By province",
   bCons:"Consanguinity check",cH:"Consanguinity check",cIntro:"Pick two people and your family record will show how closely they are related.",
   cA:"Person 1",cB:"Person 2",cGo:"Check",cSame:"Please choose two different people.",
   cNone:"No common ancestor in this tree",cNoneP:"No shared ancestor appears among the people recorded. Ancestors missing from the tree can't be checked, so ask the elders on both sides.",
@@ -281,7 +283,7 @@ function renderSide(real,cnt){
     <div><b>${places}</b><span>${t('stPlaces')}</span></div><div><b>${Object.keys(cnt).length}</b><span>${t('sdClans')}</span></div></div>
     ${jobs.length?`<ul class="clist" style="margin-top:10px">${jobs.map(([j,n])=>`<li>${esc(j)}<span>${n}</span></li>`).join('')}</ul>`:''}</div>`;
   sd.innerHTML=meBox+soon+`<div class="sbox"><h4>${t('sdDone')}</h4><div class="bar"><i style="width:${pct}%"></i></div><p class="pctl">${pct}% · ${t('sdDoneHint')}</p>
-    <ul class="todo">${noStory?`<li>✎ ${noStory} ${t('sdNoStory')}</li>`:''}${noPhoto?`<li>◐ ${noPhoto} ${t('sdNoPhoto')}</li>`:''}</ul></div>`+stats+
+    <ul class="todo">${noStory?`<li>✎ ${noStory} ${t('sdNoStory')}</li>`:''}${noPhoto?`<li>◐ ${noPhoto} ${t('sdNoPhoto')}</li>`:''}</ul></div>`+stats+ubMapBox()+
   `<div class="sbox"><h4>${t('sdClans')}</h4><ul class="clist">${cl}</ul></div>
   <div class="sbox"><h4>${t('sdTimeline')}</h4><ul class="tline">${tl}</ul></div>`+tips();
 }
@@ -535,6 +537,45 @@ function ubConsHTML(A,B){
     })();
     return html;
 }
+
+/* ---------- homeland map ---------- */
+const UB_AIM=[['Улаанбаатар','Ulaanbaatar',['улаанбаатар','улсынхот','уб','ulaanbaatar','ulanbator','ub']],['Баян-Өлгий','Bayan-Ölgii',['баянөлгий','bayanölgii','bayanolgii','bayan-ulgii','bayanulgii']],
+ ['Говь-Алтай','Govi-Altai',['говьалтай','govialtai','gobialtai']],['Дорноговь','Dornogovi',['дорноговь','dornogovi']],['Өмнөговь','Ömnögovi',['өмнөговь','ömnögovi','omnogovi','umnugovi']],
+ ['Дундговь','Dundgovi',['дундговь','dundgovi']],['Говьсүмбэр','Govisumber',['говьсүмбэр','govisumber','govisümber']],['Өвөрхангай','Övörkhangai',['өвөрхангай','övörkhangai','uvurkhangai','ovorkhangai']],
+ ['Архангай','Arkhangai',['архангай','arkhangai']],['Баянхонгор','Bayankhongor',['баянхонгор','bayankhongor']],['Сүхбаатар','Sükhbaatar',['сүхбаатар','sükhbaatar','sukhbaatar']],
+ ['Дархан-Уул','Darkhan-Uul',['дархан','darkhan']],['Орхон','Orkhon',['орхон','эрдэнэт','orkhon','erdenet']],['Хөвсгөл','Hovsgel',['хөвсгөл','khövsgöl','khuvsgul','hovsgol','khovsgol']],
+ ['Сэлэнгэ','Selenge',['сэлэнгэ','selenge']],['Булган','Bulgan',['булган','bulgan']],['Завхан','Zavkhan',['завхан','zavkhan']],['Ховд','Khovd',['ховд','khovd','hovd']],
+ ['Увс','Uvs',['увс','uvs']],['Хэнтий','Khentii',['хэнтий','khentii','hentii']],['Дорнод','Dornod',['дорнод','dornod']],['Төв','Töv',['төв','töv','tuv','tov']]];
+function ubAimag(place){
+  const parts=String(place||'').toLowerCase().split(/[,;/]/).map(x=>x.replace(/[\s\-.]/g,'')).filter(Boolean);
+  for(const part of parts)for(const a of UB_AIM)if(a[2].some(k=>part===k||(k.length>3&&part.startsWith(k))))return a;
+  return null;
+}
+function ubPlaces(){const m={};people.forEach(p=>{const a=ubAimag(p.place);if(a)(m[a[1]]=m[a[1]]||{a,ps:[]}).ps.push(p)});return m}
+function ubMapSVG(m,big){
+  if(typeof MAP==='undefined')return '';
+  const mx=Math.max(1,...Object.values(m).map(v=>v.ps.length));
+  let h='';for(const [n,d] of Object.entries(MAP.paths)){const v=m[n],k=v?v.ps.length:0;
+    const fill=k?`rgba(184,134,43,${.3+.7*k/mx})`:'#efe4cf';
+    h+=`<path d="${d}" fill="${fill}" stroke="#9c8569" stroke-width="${big?1:1.4}" ${k?`class="ubaim" onclick="ubMapPick('${n}')"`:''}><title>${esc(v?(lang==='en'?v.a[1]:v.a[0])+' · '+k:n)}</title></path>`}
+  return `<svg viewBox="0 0 ${MAP.W} ${MAP.H}" class="ubmap" role="img" aria-label="${t('mapH')}">${h}</svg>`;
+}
+function ubMapBox(){
+  const m=ubPlaces(),rows=Object.values(m).sort((a,b)=>b.ps.length-a.ps.length);
+  if(!rows.length)return `<div class="sbox"><h4>${t('mapH')}</h4><p class="mut pctl">${t('mapNone')}</p></div>`;
+  return `<div class="sbox"><h4>${t('mapH')}</h4><div onclick="ubOpenMap()" style="cursor:pointer">${ubMapSVG(m)}</div>
+    <ul class="clist">${rows.slice(0,4).map(r=>`<li>${esc(lang==='en'?r.a[1]:r.a[0])}<span>${r.ps.length}</span></li>`).join('')}</ul>
+    <button class="linkbtn" style="margin-top:8px" onclick="ubOpenMap()">${t('mapBig')}</button></div>`;
+}
+function ubOpenMap(sel){
+  const m=ubPlaces(),rows=Object.values(m).sort((a,b)=>b.ps.length-a.ps.length);
+  mTitle.textContent=t('mapH');
+  const list=rows.filter(r=>!sel||r.a[1]===sel).map(r=>`<div class="maprow"><b>${esc(lang==='en'?r.a[1]:r.a[0])} <span>${r.ps.length}</span></b>
+    <div>${r.ps.sort((x,y)=>(+x.born||9999)-(+y.born||9999)).map(p=>`<a class="lnk" onclick="openView('${esc(p.id)}')">${esc(p.name)}${p.born?' ('+esc(p.born)+')':''}</a>`).join(' · ')}</div></div>`).join('');
+  mBody.innerHTML=`${ubMapSVG(m,1)}${sel?`<p><button class="linkbtn" onclick="ubOpenMap()">← ${t('mapAll')}</button></p>`:''}<div class="maplist">${list||`<p class="mut pctl">${t('mapNone')}</p>`}</div>`;
+  modal.classList.add('show');
+}
+function ubMapPick(n){ubOpenMap(n)}
 
 /* ---------- compare with a partner's tree ---------- */
 let ubOther=null;
