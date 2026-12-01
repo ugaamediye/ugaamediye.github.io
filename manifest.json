@@ -1,0 +1,15 @@
+{
+  "name": "Ugaa Mediye — Ургийн бичиг",
+  "short_name": "Ugaa Mediye",
+  "description": "Ургийн бичгээ цахимаар хөтөлье.",
+  "start_url": "./#tree",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ece6db",
+  "theme_color": "#3a2a20",
+  "lang": "mn",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
