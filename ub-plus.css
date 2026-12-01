@@ -78,3 +78,8 @@
 @media (max-width:600px){.ubfeat{grid-template-columns:1fr}.ubbar{gap:10px}.ubbar .tl,.ubbar .sr{flex-basis:100%}.medal-b{right:22px}}
 @media (prefers-reduced-motion:reduce){.node{transition:none!important}}
 .ubi[hidden]{display:none!important}
+.tree li.ref .node{opacity:.92;border-style:dashed!important}
+.refn{font-size:.72rem;color:#8b3a2b;margin-top:6px;cursor:pointer;white-space:nowrap}
+.refn:hover{text-decoration:underline}
+.tree>ul>li::before,.tree>ul>li::after{display:none!important}
+.tree>ul{gap:28px}

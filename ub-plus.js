@@ -91,10 +91,15 @@ function ubDesc(dn,f,via){
   const en=dn===1?(f?'daughter':'son'):'great-'.repeat(Math.max(0,dn-2))+(f?'granddaughter':'grandson');
   return {mn:m,en,up:0,dn};
 }
+/* parents of p = its parent and that parent's spouse (so the mother's side counts too) */
+function ubPar(p){const a=[],f=p.parent&&byId(p.parent);if(f){a.push(f);const s=f.spouse&&byId(f.spouse);if(s)a.push(s);else{const h=ubPartner(f);if(h)a.push(h)}}return a}
+function ubAncMap(p){const m=new Map([[p.id,[p]]]),q=[p];while(q.length){const c=q.shift(),path=m.get(c.id);if(path.length>14)continue;
+  for(const x of ubPar(c))if(!m.has(x.id)){m.set(x.id,[...path,x]);q.push(x)}}return m}
 function ubBlood(me,o){
-  const A=ubUp(me),B=ubUp(o);let up=-1,dn=-1;
-  for(let i=0;i<A.length&&up<0;i++){const j=B.findIndex(x=>x.id===A[i].id);if(j>=0){up=i;dn=j}}
-  if(up<0)return null;
+  const MA=ubAncMap(me),MB=ubAncMap(o);let A=null,B=null,best=1e9;
+  for(const [k,pa] of MA){const pb=MB.get(k);if(!pb)continue;const sc=(pa.length-1)+(pb.length-1);if(sc<best||(sc===best&&pa.length-1<A.length-1)){best=sc;A=pa;B=pb}}
+  if(!A)return null;
+  const up=A.length-1,dn=B.length-1;
   const f=o.sex==='f',older=(+o.born&&+me.born&&+o.born!==+me.born)?(+o.born<+me.born):null;
   const r=(mn,en)=>({mn,en,up,dn});
   if(dn===0)return ubAnc(up,f);
@@ -115,6 +120,7 @@ function ubRel(meId,oId,d){
   const me=byId(meId),o=byId(oId);if(!me||!o)return null;
   if(me.id===o.id)return {mn:'Би',en:'Me',up:0,dn:0};
   const f=o.sex==='f';
+  const bl=ubBlood(me,o);if(bl)return bl;
   if(o.isSpouse){
     const P=ubPartner(o);if(!P)return null;
     if(P.id===me.id)return {mn:f?'Эхнэр':'Нөхөр',en:f?'Wife':'Husband',up:0,dn:0,sp:1};
@@ -132,7 +138,13 @@ function ubRel(meId,oId,d){
     if(r.up===1&&r.dn===0)return {mn:'хадам '+r.mn,en:r.en+'-in-law',up:1,dn:0,sp:1};
     return {mn:r.mn+' (хадам тал)',en:r.en+' (in-law)',up:r.up,dn:r.dn,sp:1};
   }
-  return ubBlood(me,o);
+  /* o married into a family that has its own parents recorded (e.g. the mother's side) */
+  const S=o.spouse&&byId(o.spouse);
+  if(S){const r=ubBlood(me,S);if(r){
+    if(r.up===0&&r.dn===1)return {mn:f?'Бэр':'Хүргэн',en:f?'daughter-in-law':'son-in-law',up:0,dn:1,sp:1};
+    if(r.up===1&&r.dn===1)return {mn:f?'Бэргэн':'Хүргэн ах',en:f?'sister-in-law':'brother-in-law',up:1,dn:1,sp:1};
+    return {mn:r.mn+'ийн '+(f?'эхнэр':'нөхөр'),en:r.en+"'s "+(f?'wife':'husband'),up:r.up,dn:r.dn,sp:1}}}
+  return null;
 }
 
 /* ---------- helpers ---------- */
@@ -170,7 +182,8 @@ function nodeHTML(p,spouse){
 }
 function branch(p,depth){
   if(depth>40)return '';
-  const kids=people.filter(c=>c.parent===p.id&&!c.isSpouse).sort((a,b)=>(+a.born||9999)-(+b.born||9999));
+  if(p.isSpouse){const P=ubPartner(p);return `<li class="ref"><div class="couple">${nodeHTML(p)}</div>${P?`<div class="refn" onclick="ubJump('${esc(P.id)}')">↪ ${esc(P.name)}</div>`:''}</li>`}
+  const kids=people.filter(c=>c.parent===p.id).sort((a,b)=>(+a.born||9999)-(+b.born||9999));
   const sp=p.spouse?byId(p.spouse):null;
   const ad=p.rel==='adopt'||p.rel==='foster';
   let h=`<li${ad?' class="adopt"':''}><div class="couple${p.sepd?' sep':''}">${nodeHTML(p)}${sp?`<span class="amp">${UB_AMP}</span>${nodeHTML(sp,true)}`:''}</div>`;
@@ -243,6 +256,7 @@ function ubSetMe(id,sel){
   try{ubMe?localStorage.setItem('ub-me',ubMe):localStorage.removeItem('ub-me')}catch(e){}
   closeModal();renderTree();
 }
+function ubJump(id){const n=document.querySelector(`#tree .couple .node[data-id="${CSS.escape(id)}"]`);if(n){n.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});n.classList.add('hit');setTimeout(()=>n.classList.remove('hit'),1600)}}
 function ubFocusOn(id){ubFocus=id;closeModal();renderTree();document.querySelector('.tree-wrap')?.scrollIntoView({block:'start',behavior:'smooth'})}
 
 /* ---------- control bar: zoom, search, timeline ---------- */
@@ -326,7 +340,7 @@ function openView(id){
     <div class="actions">
       ${VIEW?'':`<button onclick="openEdit('${pid}')">${t('mEdit')}</button>`}
       ${VIEW||p.isSpouse?'':`<button class="ghost" onclick="openEdit(null,'${pid}')">${t('bChild')}</button>`}
-      ${VIEW||p.isSpouse||(par&&par.spouse&&byId(par.spouse))?'':`<button class="ghost" onclick="openEdit(null,null,'${pid}')">${t('bParent')}</button>`}
+      ${VIEW||(par&&(byId(par.spouse)||ubPartner(par)))?'':`<button class="ghost" onclick="openEdit(null,null,'${pid}')">${t('bParent')}</button>`}
       ${VIEW||p.isSpouse||sp?'':`<button class="ghost" onclick="openEdit('${pid}');setTimeout(()=>window.fSpouse&&fSpouse.focus(),90)">${t('bSpouse')}</button>`}
     </div>
     <div class="actions sm">
@@ -412,10 +426,11 @@ function ubTrash(){const now=Date.now();const L=(ubLS('ub-trash')||[]).filter(x=
 function delPerson(id){
   if(!delArmed){delArmed=true;toast(t('delConfirm'));document.getElementById('delBtn').textContent='⚠ '+t('bDel');return}
   const root=byId(id);const kill=new Set([id]);let ch=true;
-  while(ch){ch=false;people.forEach(p=>{if(p.parent&&kill.has(p.parent)&&!kill.has(p.id)){kill.add(p.id);ch=true}})}
+  while(ch){ch=false;people.forEach(p=>{if(!p.isSpouse&&p.parent&&kill.has(p.parent)&&!kill.has(p.id)){kill.add(p.id);ch=true}})}
   people.forEach(p=>{if(kill.has(p.id)&&p.spouse)kill.add(p.spouse)});
   const fix=[];
   people.forEach(p=>{if(p.spouse&&kill.has(p.spouse)&&!kill.has(p.id)){fix.push([p.id,p.spouse]);p.spouse=null}});
+  people.forEach(p=>{if(p.parent&&kill.has(p.parent)&&!kill.has(p.id)){fix.push(['P',p.id,p.parent]);p.parent=null}});
   const items=people.filter(p=>kill.has(p.id));
   const L=ubTrash();L.unshift({t:Date.now(),n:root?root.name:'?',items,fix});ubLS('ub-trash',L.slice(0,40));
   ubLog('del',root?root.name:'?',items.length>1?items.length+' '+t('people'):'');
@@ -430,7 +445,7 @@ function ubOpenTrash(){
 function ubRestore(i){
   const L=ubTrash(),x=L[i];if(!x)return;
   x.items.forEach(p=>{if(!byId(p.id))people.push(p)});
-  x.fix.forEach(([pid,sid])=>{const p=byId(pid);if(p&&!p.spouse&&byId(sid))p.spouse=sid});
+  x.fix.forEach(f=>{if(f[0]==='P'){const p=byId(f[1]);if(p&&!p.parent&&byId(f[2]))p.parent=f[2];return}const p=byId(f[0]);if(p&&!p.spouse&&byId(f[1]))p.spouse=f[1]});
   L.splice(i,1);ubLS('ub-trash',L);ubLog('restore',x.n);
   save();renderTree();toast(t('tRestored'));ubOpenTrash();
 }
@@ -450,7 +465,7 @@ function ubGedOut(){
   const L=['0 HEAD','1 SOUR UGAA_MEDIYE','2 NAME Ugaa Mediye — Ugiin Bichig','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8'];
   const fams=[];
   people.filter(p=>!p.isSpouse).forEach(p=>{
-    const kids=people.filter(c=>c.parent===p.id&&!c.isSpouse),sp=p.spouse&&byId(p.spouse);
+    const kids=people.filter(c=>c.parent===p.id),sp=p.spouse&&byId(p.spouse);
     if(!kids.length&&!sp)return;
     fams.push({id:'@F'+(fams.length+1)+'@',a:p,b:sp,kids});
   });
@@ -514,7 +529,7 @@ function ubGedParse(txt){
     let blood=h,other=w,bx=hx,ox=wx;
     if(!h||(w&&famc[wx]&&!famc[hx])){blood=w;other=h;bx=wx;ox=hx}
     if(!blood)return;
-    if(other&&!famc[ox]&&!blood.spouse&&!other.isSpouse){other.isSpouse=true;blood.spouse=other.id;
+    if(other&&!blood.spouse&&!other.isSpouse&&!other.spouse){other.isSpouse=true;blood.spouse=other.id;
       const mr=r.tags.find(q=>q.tag==='MARR');if(mr){const dt=ubGParseDate((mr.sub.find(s=>s.tag==='DATE')||{}).val);if(dt.full)blood.mdate=dt.full}
       if(r.tags.find(q=>q.tag==='DIV'))blood.sepd=true}
     r.tags.filter(q=>q.tag==='CHIL').forEach(q=>{const c=P[q.val];if(!c||c.parent)return;c.parent=blood.id;
@@ -566,7 +581,8 @@ function ubBook(){
   const num={};let n=0;
   Object.keys(gens).sort((a,b)=>a-b).forEach(g=>{gens[g].sort((a,b)=>(+a.born||9999)-(+b.born||9999));gens[g].forEach(p=>{num[p.id]=++n;if(p.spouse&&byId(p.spouse))num[p.spouse]=n+'a'})});
   const roman=i=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i]||i;
-  const outline=p=>{const kids=people.filter(c=>c.parent===p.id&&!c.isSpouse).sort((a,b)=>(+a.born||9999)-(+b.born||9999));const sp=p.spouse&&byId(p.spouse);
+  const outline=p=>{if(p.isSpouse){const P=ubPartner(p);return `<li><b>${esc(p.name)}</b> <span>${years(p)}</span>${P?` — ${esc(P.name)} ↪`:''}</li>`}
+    const kids=people.filter(c=>c.parent===p.id).sort((a,b)=>(+a.born||9999)-(+b.born||9999));const sp=p.spouse&&byId(p.spouse);
     return `<li><b>${esc(p.name)}</b> <span>${years(p)}</span>${sp?` &amp; ${esc(sp.name)}`:''}${kids.length?`<ul>${kids.map(outline).join('')}</ul>`:''}</li>`};
   const roots=blood.filter(p=>!p.parent||!byId(p.parent));
   const bio=p=>{const sp=p.spouse&&byId(p.spouse),par=p.parent&&byId(p.parent),kids=people.filter(c=>c.parent===p.id&&!c.isSpouse);
