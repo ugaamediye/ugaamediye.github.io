@@ -12,6 +12,15 @@ Object.assign(T.mn,{
   emptyTree:"Ургийн бичиг хоосон байна. Эхлээд өөрийгөө нэмээд, дараа нь аав ээж, өвөө эмээ рүүгээ дээшлээрэй.",
   treeLead:"Өөрөөсөө эхлээд аав ээж, өвөө эмээ рүүгээ дээш нэмээрэй. Хүн дээр дарж эцэг/эх, хүүхэд, эхнэр/нөхөр, зураг, түүхийг нэмнэ.",
   sd1:"Өөрийгөө нэмнэ",sd2:"Өөр дээрээ дарж аав, ээжийгээ нэмнэ",sd3:"Тэднээс дээш өвөө эмээ рүүгээ үргэлжлүүлнэ",
+  bCons:"Цус ойртолт шалгах",cH:"Цус ойртолтын шалгалт",cIntro:"Хоёр хүнийг сонгоход тэд хэдэн үеийн төрөл болохыг ургийн бичгээс тань тооцоолно.",
+  cA:"1-р хүн",cB:"2-р хүн",cGo:"Шалгах",cSame:"Өөр өөр хоёр хүн сонгоно уу.",
+  cNone:"Модонд нийтлэг өвөг олдсонгүй",cNoneP:"Бүртгэгдсэн өвөг дээдсээс нь хамаатан болох нь харагдсангүй. Гэхдээ модонд ороогүй өвөг дээдсийг тооцох боломжгүй тул хоёр талынхаа ахмадуудаас лавлаарай.",
+  cDirect:"Шууд удам",cDirectP:"Нэг нь нөгөөгийнхөө шууд өвөг (эцэг/эх, өвөө/эмээ…). Шууд удмын болон ах дүүсийн хоорондох гэрлэлтийг хуулиар хориглодог.",
+  cClose:"Ойрын төрөл — эрсдэл өндөр",cCloseP:"3 үеийн дотор нийтлэг өвөгтэй. Ийм ойрын төрлийн гэрлэлтээс төрөх хүүхдэд удамшлын өвчний эрсдэл мэдэгдэхүйц нэмэгддэг.",
+  cNine:"Есөн үеийн дотор",cNineP:"Монголчууд уламжлалаар есөн үеийн дотор гэрлэхийг цээрлэдэг байжээ. Эрсдэл ойрын төрлөөс бага ч энэ уламжлалаар бол тохиромжгүй.",
+  cFar:"Есөн үеэс цааш",cFarP:"Нийтлэг өвөг нь есөн үеэс цааш байна. Уламжлалт есөн үеийн хязгаараас гадуур.",
+  cAnc:"Хамгийн ойрын нийтлэг өвөг",cUp:"үе дээш",cRel:"Хамаатан",cR:"Нийтлэг генийн хувь (r)",cF:"Хүүхдийн цус ойртолтын коэффициент (F)",
+  cNote:"Энэ тооцоо зөвхөн модонд бүртгэсэн мэдээлэлд суурилна. Эрүүл мэндийн зөвлөгөөг эмч, генетикчээс авна уу.",cRead:"Цус ойртолтын тухай унших →",
   bParent:"+ Эцэг/эх нэмэх",bSpouse:"+ Эхнэр/нөхөр",bIsMe:"☺ Энэ бол би",bNotMe:"☺ Би биш",bBranch:"Энэ салааг харах",
   allTree:"Бүх модыг харах",branchOf:"Салаа:",zoomFit:"Багтаах",searchTree:"Модноос хайх…",found:"олдлоо",
   tlYear:"Он",tlAll:"Бүх он",rAdopt:"үрчлэгдсэн",rFoster:"асран хүмүүжүүлсэн",rBio:"төрсөн",fRel:"Эцэг/эхтэйгээ холбоо",
@@ -43,6 +52,15 @@ Object.assign(T.en,{
   emptyTree:"Your family tree is empty. Start by adding yourself, then work up to your parents and grandparents.",
   treeLead:"Start with yourself, then add your parents and grandparents. Click a person to add parents, children, a spouse, photos or stories.",
   sd1:"Add yourself",sd2:"Click yourself to add your father and mother",sd3:"Keep going up to your grandparents",
+  bCons:"Consanguinity check",cH:"Consanguinity check",cIntro:"Pick two people and your family record will show how closely they are related.",
+  cA:"Person 1",cB:"Person 2",cGo:"Check",cSame:"Please choose two different people.",
+  cNone:"No common ancestor in this tree",cNoneP:"No shared ancestor appears among the people recorded. Ancestors missing from the tree can't be checked, so ask the elders on both sides.",
+  cDirect:"Direct line",cDirectP:"One is the other's direct ancestor (parent, grandparent…). Marriage in the direct line and between siblings is prohibited by law.",
+  cClose:"Close relatives — high risk",cCloseP:"They share an ancestor within 3 generations. Children of such close-kin marriages have a noticeably higher risk of inherited disease.",
+  cNine:"Within nine generations",cNineP:"Mongolians traditionally avoided marrying within nine generations. The risk is lower than for close kin, but by tradition this match is avoided.",
+  cFar:"Beyond nine generations",cFarP:"Their common ancestor is more than nine generations back — outside the traditional limit.",
+  cAnc:"Closest common ancestor",cUp:"generations up",cRel:"Relation",cR:"Shared genes (r)",cF:"Child's inbreeding coefficient (F)",
+  cNote:"This uses only what is recorded in the tree. For medical advice, see a doctor or genetic counsellor.",cRead:"Read about consanguinity →",
   bParent:"+ Add parent",bSpouse:"+ Add spouse",bIsMe:"☺ This is me",bNotMe:"☺ Not me",bBranch:"Show this branch",
   allTree:"Show whole tree",branchOf:"Branch:",zoomFit:"Fit",searchTree:"Search the tree…",found:"found",
   tlYear:"Year",tlAll:"All years",rAdopt:"adopted",rFoster:"foster",rBio:"biological",fRel:"Relation to parent",
@@ -346,6 +364,7 @@ function openView(id){
     <div class="actions sm">
       <button class="ghost" onclick="ubSetMe('${pid}')">${ubMe===p.id?t('bNotMe'):t('bIsMe')}</button>
       ${p.isSpouse?'':`<button class="ghost" onclick="ubFocusOn('${pid}')">${t('bBranch')}</button>`}
+      <button class="ghost" onclick="ubOpenCons('${pid}')">${t('bCons')}</button>
       ${VIEW?'':`<button class="danger" id="delBtn" onclick="delPerson('${pid}')">${t('bDel')}</button>`}
     </div>`;
   modal.classList.add('show');
@@ -453,6 +472,46 @@ function ubOpenHist(){
   const L=ubLS('ub-log')||[];mTitle.textContent=t('histH');
   const A={add:'aAdd',edit:'aEdit',del:'aDel',restore:'aRestore',import:'aImport'};
   mBody.innerHTML=`<p class="pctl">${t('histNote')}</p>${L.length?`<ul class="hlist">${L.slice(0,120).map(x=>`<li><div><b>${esc(x.n)}</b> — ${t(A[x.a]||x.a)}${x.f?` <small>(${esc(x.f)})</small>`:''}<br><small>${new Date(x.t).toLocaleString()}${x.w?' · '+esc(x.w):''}</small></div></li>`).join('')}</ul>`:`<p class="mut">${t('histNone')}</p>`}`;
+  modal.classList.add('show');
+}
+
+/* ---------- consanguinity check ---------- */
+function ubCons(aId,bId){
+  const a=byId(aId),b=byId(bId);if(!a||!b)return null;
+  const MA=ubAncMap(a),MB=ubAncMap(b);
+  const com=[...MA.keys()].filter(k=>MB.has(k));
+  const close=com.filter(k=>!com.some(c=>c!==k&&ubAncMap(byId(c)).has(k)));
+  const list=close.map(k=>({p:byId(k),up:MA.get(k).length-1,dn:MB.get(k).length-1,pa:MA.get(k),pb:MB.get(k)}))
+    .sort((x,y)=>(x.up+x.dn)-(y.up+y.dn)||Math.max(x.up,x.dn)-Math.max(y.up,y.dn));
+  const r=Math.min(1,list.reduce((s,x)=>s+Math.pow(.5,x.up+x.dn),0));
+  return {list,r,F:r/2};
+}
+function ubOpenCons(aId,bId){
+  aId=aId||ubMe||'';
+  const opts=sel=>people.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}${p.born?' ('+esc(p.born)+')':''}</option>`).join('');
+  mTitle.textContent=t('cH');
+  mBody.innerHTML=`<p class="pctl">${t('cIntro')}</p>
+    <div class="row"><div><label>${t('cA')}</label><select id="cSelA"><option value="">—</option>${opts(aId)}</select></div>
+    <div><label>${t('cB')}</label><select id="cSelB"><option value="">—</option>${opts(bId||'')}</select></div></div>
+    <div id="cOut"></div>`;
+  const run=()=>{const A=cSelA.value,B=cSelB.value,o=document.getElementById('cOut');
+    if(!A||!B){o.innerHTML='';return}
+    if(A===B){o.innerHTML=`<p class="mut pctl">${t('cSame')}</p>`;return}
+    const c=ubCons(A,B),pa=byId(A),pb=byId(B);
+    if(!c.list.length){o.innerHTML=`<div class="cres ok"><b>${t('cNone')}</b><p>${t('cNoneP')}</p></div><p class="cnote2">${t('cNote')}</p>`;return}
+    const x=c.list[0],g=Math.max(x.up,x.dn);
+    const lv=x.up===0||x.dn===0?['bad','cDirect']:g<=3?['bad','cClose']:g<=9?['warn','cNine']:['ok','cFar'];
+    const rel=ubRel(A,B);
+    const chain=path=>path.slice().reverse().map((p,i)=>`<span class="cch${i===0?' a':''}">${esc(p.name)}</span>`).join('<i>↓</i>');
+    o.innerHTML=`<div class="cres ${lv[0]}"><b>${t(lv[1])}</b><p>${t(lv[1]+'P')}</p></div>
+      <div class="cgrid2"><div><span>${t('cRel')}</span><b>${rel?esc(ubL(rel)):'—'}</b></div>
+        <div><span>${t('cR')}</span><b>${(c.r*100).toFixed(c.r<.01?2:1)}%</b></div>
+        <div><span>${t('cF')}</span><b>${c.F.toFixed(4)}</b></div></div>
+      <label>${t('cAnc')}: ${c.list.slice(0,2).map(y=>esc(y.p.name)).join(' & ')}</label>
+      <div class="cpaths"><div><small>${esc(pa.name)} — ${x.up} ${t('cUp')}</small>${chain(x.pa)}</div><div><small>${esc(pb.name)} — ${x.dn} ${t('cUp')}</small>${chain(x.pb)}</div></div>
+      <p class="cnote2">${t('cNote')} <a class="lnk" href="#post1" onclick="closeModal()">${t('cRead')}</a></p>`;
+  };
+  cSelA.onchange=run;cSelB.onchange=run;run();
   modal.classList.add('show');
 }
 
@@ -630,7 +689,8 @@ let ubInstallEvt=null;
 function ubTools(){
   const tt=document.querySelector('#p-tree .tree-tools');if(!tt||document.getElementById('ubTools'))return;
   const d=document.createElement('div');d.className='tt-sub';d.id='ubTools';
-  d.innerHTML=`<button class="mini" onclick="ubBook()" data-i="bBook">${t('bBook')}</button><span class="sep"></span>
+  d.innerHTML=`<button class="mini cbtn" onclick="ubOpenCons()" data-i="bCons">${t('bCons')}</button><span class="sep"></span>
+    <button class="mini" onclick="ubBook()" data-i="bBook">${t('bBook')}</button><span class="sep"></span>
     <button class="mini" onclick="ubGedOut()" data-i="bGedOut">${t('bGedOut')}</button><span class="sep"></span>
     <button class="mini" onclick="ubGedIn()" data-i="bGedIn">${t('bGedIn')}</button><span class="sep"></span>
     <button class="mini" onclick="ubIcs()" data-i="bIcs">${t('bIcs')}</button><span class="sep"></span>
