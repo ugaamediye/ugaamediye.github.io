@@ -8,6 +8,10 @@
 
 /* ---------- text ---------- */
 Object.assign(T.mn,{
+  bAddRoot:"+ Өөрийгөө нэмэх",bAddNew:"+ Шинэ хүн нэмэх",mSelf:"Өөрийгөө нэмэх",
+  emptyTree:"Ургийн бичиг хоосон байна. Эхлээд өөрийгөө нэмээд, дараа нь аав ээж, өвөө эмээ рүүгээ дээшлээрэй.",
+  treeLead:"Өөрөөсөө эхлээд аав ээж, өвөө эмээ рүүгээ дээш нэмээрэй. Хүн дээр дарж эцэг/эх, хүүхэд, эхнэр/нөхөр, зураг, түүхийг нэмнэ.",
+  sd1:"Өөрийгөө нэмнэ",sd2:"Өөр дээрээ дарж аав, ээжийгээ нэмнэ",sd3:"Тэднээс дээш өвөө эмээ рүүгээ үргэлжлүүлнэ",
   bParent:"+ Эцэг/эх нэмэх",bSpouse:"+ Эхнэр/нөхөр",bIsMe:"☺ Энэ бол би",bNotMe:"☺ Би биш",bBranch:"Энэ салааг харах",
   allTree:"Бүх модыг харах",branchOf:"Салаа:",zoomFit:"Багтаах",searchTree:"Модноос хайх…",found:"олдлоо",
   tlYear:"Он",tlAll:"Бүх он",rAdopt:"үрчлэгдсэн",rFoster:"асран хүмүүжүүлсэн",rBio:"төрсөн",fRel:"Эцэг/эхтэйгээ холбоо",
@@ -35,6 +39,10 @@ Object.assign(T.mn,{
   f6h:"Найдвартай хадгалалт",f6p:"Өөрчлөлтийн түүх, 30 хоногийн хогийн сав, GEDCOM экспорт — MyHeritage, Ancestry-тэй нийцтэй."
 });
 Object.assign(T.en,{
+  bAddRoot:"+ Add yourself",bAddNew:"+ Add a person",mSelf:"Add yourself",
+  emptyTree:"Your family tree is empty. Start by adding yourself, then work up to your parents and grandparents.",
+  treeLead:"Start with yourself, then add your parents and grandparents. Click a person to add parents, children, a spouse, photos or stories.",
+  sd1:"Add yourself",sd2:"Click yourself to add your father and mother",sd3:"Keep going up to your grandparents",
   bParent:"+ Add parent",bSpouse:"+ Add spouse",bIsMe:"☺ This is me",bNotMe:"☺ Not me",bBranch:"Show this branch",
   allTree:"Show whole tree",branchOf:"Branch:",zoomFit:"Fit",searchTree:"Search the tree…",found:"found",
   tlYear:"Year",tlAll:"All years",rAdopt:"adopted",rFoster:"foster",rBio:"biological",fRel:"Relation to parent",
@@ -255,7 +263,12 @@ function ubBarInit(){
   r.addEventListener('input',()=>{ubYear=+r.value>=+r.max?null:+r.value;renderTree()});
   ubPanZoom();
 }
-function ubBarUpdate(){
+function ubMainBtn(){
+  const b=document.querySelector('[data-i="bAddRoot"],[data-i="bAddNew"]');if(!b)return;
+  const me=ubMe&&byId(ubMe);b.dataset.i=me?'bAddNew':'bAddRoot';b.textContent=t(b.dataset.i);
+  b.onclick=()=>me?openEdit(null,null):openEdit(null,null,null,true);
+}
+function ubBarUpdate(){ubMainBtn();
   const z=document.getElementById('ubZv');if(!z)return;
   z.textContent=Math.round(ubZoom*100)+'%';
   const r=document.getElementById('ubY'),yl=document.getElementById('ubYl');
@@ -313,7 +326,7 @@ function openView(id){
     <div class="actions">
       ${VIEW?'':`<button onclick="openEdit('${pid}')">${t('mEdit')}</button>`}
       ${VIEW||p.isSpouse?'':`<button class="ghost" onclick="openEdit(null,'${pid}')">${t('bChild')}</button>`}
-      ${VIEW||p.isSpouse||par?'':`<button class="ghost" onclick="openEdit(null,null,'${pid}')">${t('bParent')}</button>`}
+      ${VIEW||p.isSpouse||(par&&par.spouse&&byId(par.spouse))?'':`<button class="ghost" onclick="openEdit(null,null,'${pid}')">${t('bParent')}</button>`}
       ${VIEW||p.isSpouse||sp?'':`<button class="ghost" onclick="openEdit('${pid}');setTimeout(()=>window.fSpouse&&fSpouse.focus(),90)">${t('bSpouse')}</button>`}
     </div>
     <div class="actions sm">
@@ -325,13 +338,15 @@ function openView(id){
 }
 
 /* ---------- add / edit form (replaces original) ---------- */
-function openEdit(id,parentId,childOf){
-  const p=id?byId(id):{sex:'m'};pendingPhoto=p.photo||null;
-  const par=parentId&&byId(parentId),ch=childOf&&byId(childOf);
+function openEdit(id,parentId,childOf,self){
+  const ch=childOf&&byId(childOf);
+  const chPar=ch&&ch.parent&&byId(ch.parent);   /* child already has one parent → add the other as that parent's spouse */
+  const p=id?byId(id):(chPar?{sex:chPar.sex==='f'?'m':'f',isSpouse:true}:{sex:'m'});pendingPhoto=p.photo||null;
+  const par=parentId&&byId(parentId);
   const sp=p.spouse&&byId(p.spouse);
   const hasPar=par||(id&&p.parent&&byId(p.parent));
-  mTitle.textContent=id?t('mEdit')+': '+p.name:(par?par.name+t('mChildOf'):ch?ch.name+t('mParentOf'):t('mNew'));
-  const ov=p.ovog??(par?par.ovog:ch?ch.ovog:'');
+  mTitle.textContent=id?t('mEdit')+': '+p.name:(par?par.name+t('mChildOf'):ch?ch.name+t('mParentOf'):self?t('mSelf'):t('mNew'));
+  const ov=p.ovog??(par?par.ovog:(ch&&!chPar)?ch.ovog:'');
   mBody.innerHTML=`<form id="pf">
     ${id?'':`<p class="relprev" id="pRelPrev"></p>`}
     <div class="photo-row"><div id="pPrev">${ava({...p,name:p.name||'?'})}</div>
@@ -357,10 +372,10 @@ function openEdit(id,parentId,childOf){
     if(par)txt=`${par.name} → ${t(sex==='f'?'daughter':'son')}`;
     if(ch)txt=`${ch.name} ← ${t(sex==='f'?'mother':'father')}`;
     if(ubMe&&byId(ubMe)&&(par||ch)){
-      const tmp={id:'__tmp',sex,name:'?',parent:par?par.id:null};const old=ch?ch.parent:null;
-      people.push(tmp);if(ch)ch.parent='__tmp';
+      const tmp={id:'__tmp',sex,name:'?',parent:par?par.id:null,isSpouse:!!chPar};const old=ch?ch.parent:null,oldSp=chPar?chPar.spouse:null;
+      people.push(tmp);if(chPar)chPar.spouse='__tmp';else if(ch)ch.parent='__tmp';
       const r=ubRel(ubMe,'__tmp');
-      people=people.filter(x=>x.id!=='__tmp');if(ch)ch.parent=old;
+      people=people.filter(x=>x.id!=='__tmp');if(chPar)chPar.spouse=oldSp;else if(ch)ch.parent=old;
       if(r)txt+=` · ${t('forYou')}: ${ubL(r)}`;
     }
     el.textContent=txt;el.style.display=txt?'':'none';
@@ -376,7 +391,10 @@ function openEdit(id,parentId,childOf){
     if(document.getElementById('fMdate')){d.mdate=fMdate.value;d.sepd=fSepd.checked}
     let target,changed=[];
     if(id){target=byId(id);changed=Object.keys(d).filter(k=>k!=='photo'&&String(target[k]??'')!==String(d[k]??''));if(target.photo!==d.photo)changed.push('photo');Object.assign(target,d)}
-    else{target={id:'p'+Date.now()+Math.random().toString(36).slice(2,6),parent:parentId||null,...d};people.push(target);if(ch)ch.parent=target.id}
+    else{target={id:(chPar?'s':'p')+Date.now()+Math.random().toString(36).slice(2,6),parent:parentId||null,...d};
+      if(chPar){target.isSpouse=true;target.parent=null;chPar.spouse=target.id}else if(ch)ch.parent=target.id;
+      people.push(target);
+      if(self){ubMe=target.id;try{localStorage.setItem('ub-me',ubMe)}catch(e){}}}
     if(!target.isSpouse&&document.getElementById('fSpouse')){
       const sn=fSpouse.value.trim();let s=target.spouse&&byId(target.spouse);
       if(sn&&!s){s={id:'s'+Date.now(),name:sn,isSpouse:true,sex:target.sex==='m'?'f':'m',ovog:''};people.push(s);target.spouse=s.id;changed.push('spouse')}

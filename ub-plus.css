@@ -65,15 +65,16 @@
 .stg span{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);line-height:1.2;display:block}
 
 /* home: features */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.feat .paper{padding:30px 26px 26px}
-.feat .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#3a2a20;color:#f1c56a;margin-bottom:14px;box-shadow:0 0 0 3px #fbf6ec,0 0 0 4.5px #b8862b}
-.feat .ic svg{width:22px;height:22px}
-.feat h3{font-size:1.3rem;margin-bottom:6px}
-.feat p{font-size:.95rem;color:var(--ink-soft);margin:0}
-.feat-cta{text-align:center;margin-top:30px}
-.feat-cta a{display:inline-block;padding:13px 28px;background:#3a2a20;color:#f3ece0;text-decoration:none;border-radius:999px;font-family:'Cormorant Garamond',serif;font-size:1.1rem}
-.feat-cta a:hover{background:#8b3a2b}
-@media (max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.feat{grid-template-columns:1fr}.ubbar{gap:10px}.ubbar .tl,.ubbar .sr{flex-basis:100%}.medal-b{right:22px}}
+.ubfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ubfeat .paper{padding:30px 26px 26px}
+.ubfeat .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#3a2a20;color:#f1c56a;margin-bottom:14px;box-shadow:0 0 0 3px #fbf6ec,0 0 0 4.5px #b8862b}
+.ubfeat .ic svg{width:22px;height:22px}
+.ubfeat h3{font-size:1.3rem;margin-bottom:6px}
+.ubfeat p{font-size:.95rem;color:var(--ink-soft);margin:0}
+.ubfeat-cta{text-align:center;margin-top:30px}
+.ubfeat-cta a{display:inline-block;padding:13px 28px;background:#3a2a20;color:#f3ece0;text-decoration:none;border-radius:999px;font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+.ubfeat-cta a:hover{background:#8b3a2b}
+@media (max-width:900px){.ubfeat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ubfeat{grid-template-columns:1fr}.ubbar{gap:10px}.ubbar .tl,.ubbar .sr{flex-basis:100%}.medal-b{right:22px}}
 @media (prefers-reduced-motion:reduce){.node{transition:none!important}}
+.ubi[hidden]{display:none!important}
