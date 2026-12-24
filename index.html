@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ugiin Bichig — Угийн бичиг</title>
-<meta name="description" content="Ургийн бичгээ цахимаар хөтөлье. Your family tree, online.">
+<title>Ugaa Mediye (Ugiin Bichig) — Угийн бичиг | Ninjin Mandakhnaran</title>
+<meta name="description" content="Ugaa Mediye — ургийн бичгээ цахимаар хөтлөх, овгоо судлах сайт. Your family tree, online. Founder and lead developer: Ninjin Mandakhnaran (Нинжин Мандахнаран).">
+<link rel="canonical" href="https://ugaamediye.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://ugaamediye.github.io/#org","name":"Ugaa Mediye","alternateName":["Ugiin Bichig","Угийн бичиг"],"url":"https://ugaamediye.github.io/","logo":"https://ugaamediye.github.io/icon-512.png","foundingDate":"2025","founder":{"@type":"Person","@id":"https://ugaamediye.github.io/founder/#ninjin","name":"Ninjin Mandakhnaran","alternateName":"Нинжин Мандахнаран","url":"https://ugaamediye.github.io/founder/"},"sameAs":["https://www.instagram.com/ugaamediye/"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Oswald:wght@500;600;700&family=Marck+Script&family=Marcellus&family=Pinyon+Script&family=Caveat:wght@500;600&family=Old+Standard+TT&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -151,6 +152,13 @@ textarea.json{font-family:monospace;font-size:.8rem;height:120px;margin-top:12px
 .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
 .about-grid p{margin-bottom:14px}
 .contact a{display:block;margin:8px 0;font-weight:500}
+.founder-card{display:flex;align-items:center;gap:32px;max-width:680px;margin:44px auto 0}
+.founder-card .ph{flex:0 0 190px;background:#fff;padding:10px 10px 30px;box-shadow:0 4px 14px rgba(70,50,30,.18);transform:rotate(-2deg)}
+.founder-card .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.founder-card h3{font-size:1.9rem;line-height:1.15;margin:4px 0}
+.founder-card .alt{color:var(--ink-soft)}
+.founder-card .role{font-weight:600;margin:12px 0}
+@media (max-width:560px){.founder-card{flex-direction:column;text-align:center;gap:22px}}
 
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
@@ -736,6 +744,15 @@ nav .in{max-width:1400px}
           <a href="https://ugaamediye.github.io">🌐 ugaamediye.github.io</a>
         </div>
       </div>
+      <div class="paper tape founder-card">
+        <div class="ph"><img src="/founder/ninjin.jpg" alt="Ninjin Mandakhnaran" loading="lazy"></div>
+        <div>
+          <h3>Ninjin Mandakhnaran</h3>
+          <div class="alt">Нинжин Мандахнаран</div>
+          <div class="role" data-i="fdRole"></div>
+          <a href="/founder/" data-i="fdMore"></a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -801,7 +818,7 @@ missionH:"Бидний зорилго",
 mission1:"Ugiin Bichig (Ugaa Mediye) нь монгол хүн бүр ургийн бичгээ цахимаар хялбар хөтөлж, үр хүүхэддээ өвлүүлэх боломжийг бүрдүүлэх зорилготой залуусын санаачилга юм.",
 mission2:"Бид эмээ өвөөгийнхөө ярьсан түүх, гэрэл зураг, овог нэрийг нэг дор хадгалж, ижил өвөг дээдэстэй хамаатан садангаа олоход тусалмаар байна.",
 mission3:"Төсөл хөгжүүлэлтийн шатандаа явж байна. Санал, хүсэлтээ бидэнд илгээгээрэй!",
-contactH:"Холбоо барих",contactP:"Санал хүсэлт, хамтран ажиллах санаа байвал Instagram-аар бичээрэй.",
+fdRole:"Үүсгэн байгуулагч, ахлах хөгжүүлэгч",fdMore:"Дэлгэрэнгүй",contactH:"Холбоо барих",contactP:"Санал хүсэлт, хамтран ажиллах санаа байвал Instagram-аар бичээрэй.",
 footer:"Мөнх хөх тэнгэрийн дор, удам судраа мөнхөлнө.",gen:"Үе"},
 en:{sdStart:"Getting started",sd1:"Add your oldest ancestor",sd2:"Click a person to add children or a spouse",sd3:"Attach photos, stories and memories",sdDone:"Completeness",sdDoneHint:"with year, clan, and story or photo",sdNoStory:"people missing a story",sdNoPhoto:"people missing a photo",sdClans:"Clans in this tree",sdNoClan:"No clans recorded",sdTimeline:"Timeline",sdNoYear:"No birth years recorded",sdRead:"Recommended",tCart:"Family record",tCartOvog:"lineage",tCartNone:"Our lineage",tsPeople:"members",tsGens:"generations",tsEarliest:"earliest year",cMore:"Learn more →",cBack:"← All clans",cKick:"Clan",cHist:"Historical overview",cTraits:"Characteristics",cMap:"Homeland",cToday:"Main aimags today",cHistPlace:"Historical & key places",cFigs:"Historical figures",cNoFig:"Information on historical figures of this clan is coming soon.",cDisclaimer:"Note: This is a brief overview based on the Secret History of the Mongols and general historical sources, and will be expanded with further research.",readH:"Further reading",readLead:"Articles by other journalists and researchers on family records, ancestry and consanguinity. They include differing views — read them critically.",magRead:"Read the article →",bShare:"🔗 Share",shareTitle:"Share your family tree",shareNeedLogin:"Please log in to share.",shareP:"Send this link to your family. Anyone with the link can view your tree, but cannot edit it.",shareOn:"Create share link",shareOff:"Stop sharing",shareCopy:"Copy",shareStopped:"Sharing stopped",shareMade:"Link ready ✓",editH:"Edit link",editP:"Family members who open this link can edit the tree with you after logging in. Only send it to people you trust.",editOn:"Create edit link",editOff:"Turn off editing",editMade:"Edit link ready ✓",editStopped:"Editing turned off",viewH:"View-only link",editing:"You are editing a shared family tree together.",editLogin:"Please log in to edit this family tree.",editMissing:"This edit link is invalid or has been turned off.",editOwnerNote:"Your tree is now being edited together with your family.",viewing:"You are viewing a shared family tree (view only).",viewOwn:"Build your own →",viewMissing:"This family tree was not found or is no longer shared.",login:"Log in",logout:"Log out",authTitle:"Log in",signupTitle:"Sign up",gLogin:"Continue with Google",or:"or with email",email:"Email",pass:"Password (6+ characters)",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",forgot:"Forgot password?",resetSent:"Password reset email sent ✓",welcome:"Welcome",loggedOut:"Logged out",cloudSaved:"☁️ Saved to your account",cloudOff:"🔒 Saved on this device only. Log in to open it from any device.",syncing:"☁️ Saving…",synced:"☁️ Saved ✓",syncErr:"⚠ Couldn't save online",loaded:"Your family tree is loaded ✓",netErr:"Connection error. Please try again.",tooBig:"Too many photos to save online. Please remove some.",nHome:"Home",cLined:"family tree ✓\nask grandma ✓\nold photos…",cSub:"know your roots · your family record, online",cNote:"Knowing your ancestors is the beginning of knowing yourself.",qText:"“Let's keep our grandparents' names, clans and stories in one place, and pass them on to our children.”",qWho:"— the Ugiin Bichig mission",nTree:"Family tree",nClans:"Clans",nStories:"Stories",nAbout:"About",
 hTitle:"Keep your family record, online",hText:"Save your grandparents' names, clan and stories in one place and pass them on to your children. Start your family tree in a few minutes.",
@@ -831,7 +848,7 @@ missionH:"Our mission",
 mission1:"Ugiin Bichig (Ugaa Mediye) is a youth-led initiative to help every Mongolian keep their family record online and pass it on to the next generation.",
 mission2:"We want to help people save their grandparents' stories, photos and clan names in one place, and find relatives who share their ancestors.",
 mission3:"The project is still being built. Send us your ideas and feedback!",
-contactH:"Contact",contactP:"Have feedback or want to collaborate? Message us on Instagram.",
+fdRole:"Founder, Lead Developer",fdMore:"Read more",contactH:"Contact",contactP:"Have feedback or want to collaborate? Message us on Instagram.",
 footer:"Under the eternal blue sky, we carry our lineage forward.",gen:"Gen"}
 };
 let lang='mn';try{lang=localStorage.getItem('ub-lang')||'mn'}catch(e){}
